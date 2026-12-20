@@ -2,6 +2,8 @@
 
 AsteraDMXMidiBridge turns MIDI notes into live DMX for up to eight Astera AX1 or AX1-BTB PixelTubes on one universe. It supports the ENTTEC Open DMX USB (70303) connected to an AsteraBox ART7, or unicast Art-Net to a network node. The fixtures receive DMX over CRMX.
 
+It works with either Astera app, **AsteraApp** or **AsteraNext**. AsteraDMXMidiBridge never connects to them: it sends DMX straight to the tubes. You only use the Astera app to set up each tube's DMX input, profile and address, and either app can do that. In this README, "AsteraApp" means whichever of the two you use.
+
 [Download the latest macOS release](https://github.com/jonpikereally/AsteraDMXMidiBridge/releases/latest) · [Changelog](CHANGELOG.md) · [Error list](docs/error-list.md)
 
 ## Open the app
@@ -18,8 +20,8 @@ Choose **AsteraDMXMidiBridge → Check for Updates** to check the latest stable 
 
 1. Connect the ENTTEC Open DMX USB to your Mac using its USB-B port. Connect the ENTTEC’s five-pin DMX **OUT** to the ART7’s **DMX** jack with the Astera ART7-DMXA adapter. The adapter activates the ART7’s CRMX module when inserted. A five-pin DMX extension cable can go between the ENTTEC and the adapter if needed. [ENTTEC 70303 datasheet](https://cdn.enttec.com/pdf/assets/70303/70303_OPEN_DMX_USB_DATASHEET.pdf) · [AsteraBox datasheet](https://astera-led.com/wp-content/uploads/ART7_AsteraBox_Datasheet_V3.pdf)
 2. Turn on the ART7 and check that **TX** is blue. If the box is in RX, press the green **Link** button five times in quick succession and hold it for about three seconds. When **DMX** and **Link** flash in turn, press **Link** once to switch modes, then hold it again for about three seconds to confirm. [AsteraBox manual](https://rental-supplier.nl/wp-content/uploads/2024/11/ART7_AsteraBox_Manual_EN_AV-Supplier.pdf)
-3. Power on the tubes. If a tube is already linked to a different CRMX transmitter, unlink it first using AsteraApp or the tube’s reset procedure. A reset can clear fixture settings, so set the patch below afterward. Press **Link** on the ART7 once and allow about 10 seconds for the tubes to link. [AX1 manual](https://static1.squarespace.com/static/5dc5a5ce772cfe59c2c1ff22/t/65380a714f57b211dc42555c/1698171509714/AX1_PixelTube_Manual_EN_DE_IT_ES_FR_CN.pdf) · [AX1-BTB manual](https://fccid.io/X55AX1-BTB/User-Manual/User-Manual-6169416)
-4. In AsteraApp’s **DMX Configuration**, set **Input Select** to **CRMX Wireless DMX**. Match the profile and start address shown for each tube in AsteraDMXMidiBridge. After you send a configuration from AsteraApp, press the button on each intended tube when prompted to apply its settings. [Astera AX1 Technical Reference Manual](https://cdn.cvp.com/pdf/ax1-manual--en-.pdf#page=31)
+3. Power on the tubes. If a tube is already linked to a different CRMX transmitter, unlink it first using AsteraApp, AsteraNext or the tube’s reset procedure. A reset can clear fixture settings, so set the patch below afterward. Press **Link** on the ART7 once and allow about 10 seconds for the tubes to link. [AX1 manual](https://static1.squarespace.com/static/5dc5a5ce772cfe59c2c1ff22/t/65380a714f57b211dc42555c/1698171509714/AX1_PixelTube_Manual_EN_DE_IT_ES_FR_CN.pdf) · [AX1-BTB manual](https://fccid.io/X55AX1-BTB/User-Manual/User-Manual-6169416)
+4. In AsteraApp’s or AsteraNext’s **DMX Configuration**, set **Input Select** to **CRMX Wireless DMX**. Match the profile and start address shown for each tube in AsteraDMXMidiBridge. After you send a configuration from the app, press the button on each intended tube when prompted to apply its settings. [Astera AX1 Technical Reference Manual](https://cdn.cvp.com/pdf/ax1-manual--en-.pdf#page=31)
 5. In **Console** under **DMX output**, select **ENTTEC Open DMX USB** and choose its entry. It may appear as a `usbserial…` port or as **Open DMX (direct USB)**. AsteraDMXMidiBridge checks automatically, and the circular refresh button checks immediately. Click **Arm live output**. Every enabled tube gets DMX with its dimmer at 0, and the fixture deck marks it **READY**. Check that the ART7’s **DMX** indicator lights, then click **Run live preview** under the Arm button: each enabled tube lights in turn. Check that every tube responds, then click **Stop live preview**. You can also click **Test fixture** on a fixture to light it at full, then **Stop test**.
 
 ## Patch and play
@@ -70,7 +72,7 @@ Effect Mode RGB runs Astera’s built-in programs on the tube itself. When you c
 | 10–12 | Colour 1 RGB | The row’s main colour. |
 | 13–21 | Colours 2–4 RGB | The three colour wells under the row. |
 
-Channels 2–21 are sent continuously while output is armed, so the program keeps running between notes; only the dimmer follows MIDI. Set the tube to profile 16 at the same start address in AsteraApp.
+Channels 2–21 are sent continuously while output is armed, so the program keeps running between notes; only the dimmer follows MIDI. Set the tube to profile 16 at the same start address in AsteraApp or AsteraNext.
 
 ## Looks and level CCs
 
